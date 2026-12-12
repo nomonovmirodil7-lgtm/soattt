@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WATCH LUXE — Premium Neon Watch Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Custom Neon Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Loading Screen -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-watch">
+      <div class="loader-ring"></div>
+      <div class="loader-hand hour"></div>
+      <div class="loader-hand minute"></div>
+    </div>
+    <div class="loader-brand">WATCH <span>LUXE</span></div>
+    <p class="loader-sub">CALIBRATING SWISS PRECISION &amp; NEON OPTICS...</p>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Announcement Bar -->
+  <div class="top-ticker">
+    <span>⚡ EXCLUSIVE CYBER-LUXE DROP: UP TO 25% OFF LIMITED TOURBILLON &amp; CHRONOGRAPH EDITIONS</span>
+    <span class="ticker-sep">|</span>
+    <span>🛡️ INSURED GLOBAL ARMORED COURIER DELIVERY</span>
+    <span class="ticker-sep">|</span>
+    <span>💎 CERTIFIED AUTHENTICITY &amp; 5-YEAR INTERNATIONAL WARRANTY</span>
+  </div>
+
+  <!-- Sticky Glassmorphism Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-emblem">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#00E5FF" stroke-width="2" fill="rgba(0,229,255,0.08)"/>
+            <circle cx="16" cy="16" r="6" stroke="#D4AF37" stroke-width="1.8"/>
+            <line x1="16" y1="16" x2="16" y2="11" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="16" x2="20" y2="16" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="logo-text">WATCH <span>LUXE</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#brands" class="nav-link">Brands</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Search Timepieces" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Neon / Stealth Mode" aria-label="Toggle Theme">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="wishlistOpenBtn" title="Wishlist" aria-label="Wishlist">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="badge badge-purple" id="wishlistCount">0</span>
+        </button>
+
+        <button class="icon-btn" id="cartOpenBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="badge badge-cyan" id="cartCount">0</span>
+        </button>
+
+        <button class="btn-auth" id="authOpenBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="authBtnLabel">Login / Register</span>
+        </button>
+
+        <button class="hamburger" id="mobileMenuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Header Live Search Bar -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container search-bar-inner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="headerSearchInput" placeholder="Search 32+ luxury watches by model, brand (Rolex, Patek, Omega, Richard Mille...), or movement..." />
+        <button class="search-close-btn" id="searchCloseBtn">ESC / ✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <div class="logo-text">WATCH <span>LUXE</span></div>
+      <button class="close-drawer" id="closeMobileDrawer">✕</button>
+    </div>
+    <nav class="mobile-nav-list">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#shop" class="mobile-link">Shop All Watches</a>
+      <a href="#collections" class="mobile-link">Collections</a>
+      <a href="#brands" class="mobile-link">12 Iconic Brands</a>
+      <a href="#about" class="mobile-link">About Haute Horlogerie</a>
+      <a href="#contact" class="mobile-link">Concierge &amp; Contact</a>
+    </nav>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb orb-cyan"></div>
+    <div class="hero-orb orb-purple"></div>
+    <div class="hero-orb orb-gold"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="hero-kicker">
+          <span class="pulse-dot"></span> GENEVA &amp; NEO-TOKYO FLAGSHIP BOUTIQUE
+        </div>
+        <h1 class="hero-title">
+          TIME IS YOUR <span class="text-gradient">LUXURY.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover the Future of Luxury Watches. Curated mechanical tourbillons, titanium chronographs, and sapphire-cased icons engineered with cyber-precision.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#shop" class="btn-neon-primary">
+            <span>SHOP NOW</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#collections" class="btn-neon-secondary">
+            Explore Collection
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <div class="metric-val"><span class="counter" data-target="32">0</span>+</div>
+            <div class="metric-lbl">Rare Timepieces</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <div class="metric-val"><span class="counter" data-target="12">0</span></div>
+            <div class="metric-lbl">Swiss &amp; Japanese Maisons</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <div class="metric-val"><span class="counter" data-target="100">0</span>%</div>
+            <div class="metric-lbl">Certified Authenticity</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Perspective Floating Luxury Watch Showcase -->
+      <div class="hero-visual reveal">
+        <div class="watch-3d-stage" id="watch3dStage">
+          <div class="neon-halo-ring ring-outer"></div>
+          <div class="neon-halo-ring ring-inner"></div>
+          <div class="watch-3d-card" id="watch3dCard">
+            <img
+              src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=950&q=85"
+              alt="3D Luxury Neon Chronograph Watch"
+              class="hero-watch-img"
+              onerror="this.src='https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=950&q=80'"
+            />
+            <div class="floating-spec spec-top">
+              <span class="spec-tag cyan">CALIBRE 4131</span>
+              <strong>72H Power Reserve</strong>
+            </div>
+            <div class="floating-spec spec-bottom">
+              <span class="spec-tag gold">LIMITED EDITION</span>
+              <strong>904L Oystersteel &amp; Sapphire</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS MARQUEE & INTERACTIVE FILTER BAR -->
+  <section class="brands-section" id="brands">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">12 PRESTIGE MAISONS</span>
+          <h2 class="section-title">Top Horological Brands</h2>
+        </div>
+        <button class="btn-outline-sm" id="resetAllFiltersTop">Show All 32 Watches</button>
+      </div>
+
+      <div class="brands-grid" id="brandsGrid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED COLLECTIONS HUB (New Arrivals, Best Sellers, Trending, Men, Women, Smart, Sports, Limited) -->
+  <section class="collections-section" id="collections">
+    <div class="container">
+      <div class="section-center-head">
+        <span class="section-eyebrow">CURATED DEPARTMENTS</span>
+        <h2 class="section-title">Explore Luxury Collections</h2>
+        <p class="section-desc">Select any specialized horological vault to filter our live showroom catalog instantaneously.</p>
+      </div>
+
+      <div class="collections-bento">
+        <div class="bento-card bento-large" data-cat-jump="Luxury Collection">
+          <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=80" alt="Luxury Collection" />
+          <div class="bento-overlay">
+            <span class="bento-badge gold">HAUTE HORLOGERIE</span>
+            <h3>Luxury Collection</h3>
+            <p>Grand complications, tourbillons &amp; precious metals</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-cat-jump="New Arrivals">
+          <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=700&q=80" alt="New Arrivals" />
+          <div class="bento-overlay">
+            <span class="bento-badge cyan">2026 RELEASES</span>
+            <h3>New Arrivals</h3>
+            <p>Fresh from Geneva</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-cat-jump="Limited Edition">
+          <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&w=700&q=80" alt="Limited Edition" />
+          <div class="bento-overlay">
+            <span class="bento-badge purple">NUMBERED VAULT</span>
+            <h3>Limited Edition</h3>
+            <p>Ultra-rare allocations</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-cat-jump="Men's Watches">
+          <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=700&q=80" alt="Men's Watches" />
+          <div class="bento-overlay">
+            <span class="bento-badge cyan">GENTLEMEN</span>
+            <h3>Men's Watches</h3>
+            <p>Bold 40mm–45mm cases</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-cat-jump="Women's Watches">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=700&q=80" alt="Women's Watches" />
+          <div class="bento-overlay">
+            <span class="bento-badge gold">LADIES COUTURE</span>
+            <h3>Women's Watches</h3>
+            <p>Diamond bezels &amp; elegance</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-cat-jump="Sports Watches">
+          <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=700&q=80" alt="Sports Watches" />
+          <div class="bento-overlay">
+            <span class="bento-badge green">300M DIVE &amp; TRACK</span>
+            <h3>Sports Watches</h3>
+            <p>Chronographs &amp; divers</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-cat-jump="Smart Watches">
+          <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80" alt="Smart Watches" />
+          <div class="bento-overlay">
+            <span class="bento-badge cyan">CYBER HYBRID</span>
+            <h3>Smart Watches</h3>
+            <p>Connected titanium tech</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Collection Pills -->
+      <div class="quick-pills" id="quickCollectionPills">
+        <button class="pill active" data-category="All">All Timepieces (32)</button>
+        <button class="pill" data-category="New Arrivals">New Arrivals</button>
+        <button class="pill" data-category="Best Sellers">Best Sellers</button>
+        <button class="pill" data-category="Trending Watches">Trending Watches</button>
+        <button class="pill" data-category="Luxury Collection">Luxury Collection</button>
+        <button class="pill" data-category="Men's Watches">Men's Watches</button>
+        <button class="pill" data-category="Women's Watches">Women's Watches</button>
+        <button class="pill" data-category="Smart Watches">Smart Watches</button>
+        <button class="pill" data-category="Sports Watches">Sports Watches</button>
+        <button class="pill" data-category="Limited Edition">Limited Edition</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOG & INTERACTIVE STOREFRONT -->
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <div class="shop-toolbar glass-panel">
+        <div class="toolbar-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="catalogSearchInput" placeholder="Filter by model name, brand, or caliber..." />
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="control-group">
+            <label for="brandFilterSelect">Brand</label>
+            <select id="brandFilterSelect">
+              <option value="All">All 12 Brands</option>
+              <option value="Rolex">Rolex</option>
+              <option value="Omega">Omega</option>
+              <option value="Patek Philippe">Patek Philippe</option>
+              <option value="Audemars Piguet">Audemars Piguet</option>
+              <option value="Richard Mille">Richard Mille</option>
+              <option value="Cartier">Cartier</option>
+              <option value="Hublot">Hublot</option>
+              <option value="TAG Heuer">TAG Heuer</option>
+              <option value="Longines">Longines</option>
+              <option value="Tissot">Tissot</option>
+              <option value="Seiko">Seiko</option>
+              <option value="Casio">Casio</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="categoryFilterSelect">Collection</label>
+            <select id="categoryFilterSelect">
+              <option value="All">All Collections</option>
+              <option value="New Arrivals">New Arrivals</option>
+              <option value="Best Sellers">Best Sellers</option>
+              <option value="Trending Watches">Trending Watches</option>
+              <option value="Luxury Collection">Luxury Collection</option>
+              <option value="Men's Watches">Men's Watches</option>
+              <option value="Women's Watches">Women's Watches</option>
+              <option value="Smart Watches">Smart Watches</option>
+              <option value="Sports Watches">Sports Watches</option>
+              <option value="Limited Edition">Limited Edition</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="priceFilterSelect">Price Range</label>
+            <select id="priceFilterSelect">
+              <option value="All">All Prices</option>
+              <option value="0-1000">Under $1,000</option>
+              <option value="1000-10000">$1,000 – $10,000</option>
+              <option value="10000-50000">$10,000 – $50,000</option>
+              <option value="50000-500000">$50,000+</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sortSelect">Sort By</label>
+            <select id="sortSelect">
+              <option value="featured">Featured Prestige</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="discount-desc">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-meta-bar">
+        <p id="resultsCountText">Showing <strong>32</strong> certified luxury timepieces</p>
+        <button class="btn-text-neon" id="clearFiltersBtn">Reset All Filters ↺</button>
+      </div>
+
+      <!-- 32 Product Cards Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXCLUSIVE OFFERS & COUNTDOWN BANNER -->
+  <section class="exclusive-section">
+    <div class="container">
+      <div class="exclusive-banner glass-panel">
+        <div class="exclusive-left">
+          <span class="bento-badge green">VIP PRIVATE VAULT OFFER</span>
+          <h2>Cyber-Geneva Collector's Allocation</h2>
+          <p>Unlock up to <strong>$8,500 instant privilege</strong> + complimentary Swiss watch winder box on any chronograph or tourbillon order this week.</p>
+          <div class="countdown-boxes" id="offerCountdown">
+            <div class="cd-box"><span id="cdDays">03</span><small>DAYS</small></div>
+            <div class="cd-box"><span id="cdHours">14</span><small>HRS</small></div>
+            <div class="cd-box"><span id="cdMins">42</span><small>MIN</small></div>
+            <div class="cd-box"><span id="cdSecs">19</span><small>SEC</small></div>
+          </div>
+          <a href="#shop" class="btn-neon-primary" onclick="filterByDiscount()">Claim Exclusive Offer</a>
+        </div>
+        <div class="exclusive-right">
+          <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=800&q=85" alt="Exclusive Limited Watch" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT HAUTE HORLOGERIE -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-image-wrap">
+        <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=900&q=85" alt="Watchmaker Craftsmanship" />
+        <div class="about-glass-stat">
+          <span>24-POINT</span>
+          <p>Microscopic Master Watchmaker Inspection</p>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-eyebrow">ABOUT WATCH LUXE</span>
+        <h2 class="section-title">Where Heritage Horology Meets Future Neon Aesthetics</h2>
+        <p class="about-lead">
+          Founded by horological collectors and avant-garde industrial designers, <strong>WATCH LUXE</strong> bridges centuries-old Swiss mechanical mastery with futuristic cyberpunk precision.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar-card">
+            <div class="pillar-icon cyan">01</div>
+            <div>
+              <h4>100% Verified Provenance</h4>
+              <p>Every timepiece passes X-ray movement verification, serial registry audit, and pressure testing.</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon purple">02</div>
+            <div>
+              <h4>Armored Global Concierge</h4>
+              <p>Fully insured door-to-door delivery via Brink's and Ferrari Logistics within 48–72 hours worldwide.</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon gold">03</div>
+            <div>
+              <h4>5-Year Extended Warranty</h4>
+              <p>Comprehensive mechanical protection backed by our Geneva and Tokyo service ateliers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="section-center-head">
+        <span class="section-eyebrow">VERIFIED COLLECTORS</span>
+        <h2 class="section-title">Client Testimonials</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card glass-panel">
+          <div class="review-stars">★★★★★</div>
+          <p>"Acquired my Patek Philippe Nautilus 5711 through WATCH LUXE. Arrived in Tashkent in 48 hours via insured courier with full Geneva archive papers."</p>
+          <div class="reviewer">
+            <div class="avatar cyan">AK</div>
+            <div>
+              <strong>Amir Karimov</strong>
+              <span>Private Collector • Rolex &amp; Patek</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card glass-panel">
+          <div class="review-stars">★★★★★</div>
+          <p>"The Omega Speedmaster Moonwatch and Richard Mille RM 11-03 I ordered are museum-grade. Best luxury watch experience online."</p>
+          <div class="reviewer">
+            <div class="avatar purple">EV</div>
+            <div>
+              <strong>Elena Vance</strong>
+              <span>Venture Partner • Zurich</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card glass-panel">
+          <div class="review-stars">★★★★★</div>
+          <p>"Instant concierge response, transparent pricing, and breathtaking presentation box. Already eyeing my next Audemars Piguet Royal Oak."</p>
+          <div class="reviewer">
+            <div class="avatar gold">MT</div>
+            <div>
+              <strong>Marcus Thorne</strong>
+              <span>Architect • Dubai</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ & CONTACT US -->
+  <section class="faq-contact-section" id="contact">
+    <div class="container faq-contact-grid">
+      <!-- FAQ Accordion -->
+      <div class="faq-box">
+        <span class="section-eyebrow">COLLECTOR SUPPORT</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="accordion" id="faqAccordion">
+          <div class="acc-item active">
+            <button class="acc-header">Are all watches brand new and 100% authentic? <span>+</span></button>
+            <div class="acc-body">Yes. Every watch includes original manufacturer box, stamped warranty card, serial hologram, and WATCH LUXE's independent master watchmaker certificate.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-header">How does insured international shipping work? <span>+</span></button>
+            <div class="acc-body">All orders are dispatched in tamper-evident armored packaging fully insured for 100% of invoice value, requiring biometric/ID signature upon arrival.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-header">Can I source an off-catalog Richard Mille or Patek Philippe? <span>+</span></button>
+            <div class="acc-body">Absolutely. Submit your target reference number in our Concierge form and our Geneva sourcing desk will locate an allocation within 72 hours.</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-header">What payment methods are supported? <span>+</span></button>
+            <div class="acc-body">We accept Visa, Mastercard, American Express, Wire Transfer, Apple Pay, and USDT/USDC institutional crypto settlement.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Concierge Form -->
+      <div class="contact-box glass-panel">
+        <span class="section-eyebrow">24/7 PRIVATE DESK</span>
+        <h3>Contact Horological Concierge</h3>
+        <p>Need bespoke sourcing, trade-in valuation, or private viewing? Message our specialists.</p>
+        <form id="contactForm" class="luxury-form">
+          <div class="form-row">
+            <input type="text" id="contactName" placeholder="Full Name" required />
+            <input type="email" id="contactEmail" placeholder="Email Address" required />
+          </div>
+          <input type="text" id="contactSubject" placeholder="Watch Reference / Inquiry (e.g., Rolex Daytona 126500LN)" required />
+          <textarea id="contactMessage" rows="4" placeholder="Tell us about your desired timepiece or question..." required></textarea>
+          <button type="submit" class="btn-neon-primary full-width">Send Concierge Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER BANNER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box glass-panel">
+        <div>
+          <span class="section-eyebrow">INNER CIRCLE ACCESS</span>
+          <h2>Join the WATCH LUXE Private Syndicate</h2>
+          <p>Receive early alerts on rare allocations, Geneva auction previews, and VIP private sale codes.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your VIP email address..." required />
+          <button type="submit" class="btn-neon-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo">
+          <div class="logo-text">WATCH <span>LUXE</span></div>
+        </a>
+        <p class="footer-about">
+          The premier neon-luxury horological destination. Curating the world's finest mechanical and smart timepieces from Rolex, Patek Philippe, Audemars Piguet, Richard Mille, and Omega.
+        </p>
+        <div class="social-links">
+          <a href="#home" aria-label="Instagram">IG</a>
+          <a href="#home" aria-label="X Twitter">X</a>
+          <a href="#home" aria-label="YouTube">YT</a>
+          <a href="#home" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home Showroom</a></li>
+          <li><a href="#shop">All 32 Timepieces</a></li>
+          <li><a href="#collections">Luxury Collections</a></li>
+          <li><a href="#brands">12 Prestige Brands</a></li>
+          <li><a href="#about">About Our Atelier</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Support</h4>
+        <ul>
+          <li><a href="#contact">Private Concierge</a></li>
+          <li><a href="#contact">Authenticity Guarantee</a></li>
+          <li><a href="#contact">Armored Global Shipping</a></li>
+          <li><a href="#contact">5-Year Warranty Policy</a></li>
+          <li><a href="#contact">Watch Care &amp; Servicing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Accepted Payments</h4>
+        <div class="payment-badges">
+          <span>VISA</span>
+          <span>MASTERCARD</span>
+          <span>AMEX</span>
+          <span>APPLE PAY</span>
+          <span>WIRE</span>
+          <span>USDT</span>
+        </div>
+        <p class="footer-address">
+          Rue du Rhône 42, 1204 Geneva, Switzerland<br/>
+          Concierge: +41 22 819 04 00
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 WATCH LUXE. All Rights Reserved. Haute Horlogerie &amp; Cyber-Luxury Commerce.</p>
+      <p>Crafted with Precision • HTML5, CSS3 &amp; Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Your Luxury Vault Cart (<span id="cartDrawerCount">0</span>)</h3>
+      <button class="close-drawer" id="closeCartDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot">
+      <div class="cart-summary-row">
+        <span>Insured Armored Delivery</span>
+        <span class="neon-green-text">FREE</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total Valuation</span>
+        <span id="cartTotalAmount">$0</span>
+      </div>
+      <button class="btn-neon-primary full-width" id="checkoutBtn">Proceed to Secure Checkout</button>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="side-drawer" id="wishlistDrawer">
+    <div class="drawer-head">
+      <h3>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      <button class="close-drawer" id="closeWishlistDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- QUICK VIEW & FULL PRODUCT DETAILS MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card glass-panel" id="productModalContent">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- LOGIN / REGISTER MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card auth-modal-card glass-panel">
+      <button class="modal-close" id="closeAuthModal">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">VIP Login</button>
+        <button class="auth-tab" data-auth-tab="register">Register</button>
+      </div>
+      <form id="authForm" class="luxury-form">
+        <div id="registerNameField" style="display:none;">
+          <input type="text" id="authNameInput" placeholder="Collector Full Name" />
+        </div>
+        <input type="email" id="authEmailInput" placeholder="Email Address" required />
+        <input type="password" id="authPassInput" placeholder="Password" required />
+        <button type="submit" class="btn-neon-primary full-width" id="authSubmitBtn">Access VIP Vault</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
